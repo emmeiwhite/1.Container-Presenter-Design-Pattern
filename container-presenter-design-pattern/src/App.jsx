@@ -1,9 +1,9 @@
-import './App.css'
+import UserProfile from './smelly-code/UserProfile'
 
 function App() {
   return (
     <div>
-      <h1>Life is life -- only when we keep moving</h1>
+      <UserProfile />
     </div>
   )
 }

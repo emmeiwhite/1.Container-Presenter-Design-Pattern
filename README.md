@@ -73,3 +73,23 @@ export default defineConfig({
   }
 })
 ```
+
+# LET THE COUNT DOWN BEGIN
+
+## UserProfile Component
+
+- UserProfile Component will render user details along with user posts. Also we will have to profile the ability to edit the user.
+- Same Mental Model: `UI is the reflection of state changing over time.`
+
+### Our Approach:
+
+First we'll get the task done with the messy code - smelly code. Only then we'll use our first React Pattern --- The Container Presenter Design Pattern --- to look into issues and fix those.
+
+Baseline mental model: identify state, fetch side-effects in useEffect, store async data in local state, and render via loading/error/data branches.
+This “smelly but working” version is exactly what we need before introducing Container–Presenter to expose the pain points.
+
+### Show User
+
+- Identity states: user, loading, error
+- Data Fetching: let's go with useEffect
+- Render: Based on state values the correct JSX [UI=f(state)]
