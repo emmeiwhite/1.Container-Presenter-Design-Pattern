@@ -3,7 +3,7 @@ import UserProfile from './smelly-code/UserProfile'
 function App() {
   return (
     <div>
-      <UserProfile />
+      <UserProfile userId={1} />
     </div>
   )
 }
