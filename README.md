@@ -46,3 +46,30 @@ This project is built for:
 ✔ Interview-safe
 
 ---
+
+# ✅ SMART STEP 2: Vite Proxy (Frontend → Backend)
+
+This avoids:
+
+- CORS issues
+- Hardcoding backend URLs
+- Ugly `localhost:5000` in code
+
+### Edit: `frontend/vite.config.js`
+
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true
+      }
+    }
+  }
+})
+```
