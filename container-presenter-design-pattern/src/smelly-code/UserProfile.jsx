@@ -1,9 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function UserProfile({ userId }) {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState({
+    avatar:
+      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+    name: 'John Doe',
+    email: 'john.doe@example.com',
+    bio: 'Full-stack developer passionate about React and Node.js. Love building scalable web applications and mentoring junior developers.'
+  })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [isEditing, setIsEditing] = useState(false)
+
+  useEffect(() => {}, [userId])
 
   if (loading) {
     return (
@@ -34,8 +43,21 @@ export default function UserProfile({ userId }) {
       </div>
     )
   }
+
   return (
     <div className="min-h-screen bg-gray-50 p-4">
+      <div className="mx-auto max-w-4xl rounded-lg bg-white p-4 shadow-sm md:p-6">
+        <div className="flex flex-col gap-4 md:flex-row">
+          {/* Avatar */}
+          <div className="md:w-3/12 flex justify-center">
+            <img
+              src={user.avatar}
+              alt={user.name}
+              className="h-32 w-32 rounded-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
       {/* User Details */}
       <div className="rounded-lg bg-white p-4 shadow-sm">
         <div className="flex items-center gap-3">
