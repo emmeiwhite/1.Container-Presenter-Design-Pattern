@@ -31,7 +31,8 @@ export default function UserProfile({ userId }) {
     try {
       const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/users/${userId}/posts`)
       setPostsLoading(false)
-      setPosts(response.data)
+      // setPosts(response.data)
+      setPosts([])
     } catch (error) {
       setError('There was error fetching posts', error)
       setLoading(false)
