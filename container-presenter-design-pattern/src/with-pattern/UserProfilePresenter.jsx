@@ -25,12 +25,12 @@ export default function UserProfilePresenter({
     )
   }
   return (
-    <div>
+    <>
       <ProfileHeader user={user} />
       <PostLists
         posts={posts}
         postsLoading={postsLoading}
       />
-    </div>
+    </>
   )
 }
