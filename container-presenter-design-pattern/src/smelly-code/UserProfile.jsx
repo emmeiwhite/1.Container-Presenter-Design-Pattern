@@ -63,6 +63,10 @@ export default function UserProfile({ userId }) {
     getUserData()
   }
 
+  function makeAPICallInContainer() {
+    // for now let's toggle edit state only
+    setIsEditing(false)
+  }
   useEffect(() => {
     getUserData()
     getUserPosts()
@@ -116,8 +120,9 @@ export default function UserProfile({ userId }) {
               />
               <div className="flex gap-4">
                 <button
-                  type="submit"
-                  className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
+                  type="button"
+                  className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
+                  onClick={makeAPICallInContainer}>
                   Save Changes
                 </button>
 
