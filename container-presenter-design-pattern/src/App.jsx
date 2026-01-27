@@ -1,4 +1,4 @@
-import UserProfile from './smelly-code/UserProfile'
+// import UserProfile from './smelly-code/UserProfile'
 import UserProfileContainer from './with-pattern/UserProfileContainer'
 
 function App() {
