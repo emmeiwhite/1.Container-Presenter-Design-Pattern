@@ -22,5 +22,5 @@ export default function UserProfilePresenter({
       />
     )
   }
-  return <div>UserProfilePresenter</div>
+  return <div>Presenter Component</div>
 }

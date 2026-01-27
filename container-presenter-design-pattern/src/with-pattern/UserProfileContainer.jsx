@@ -39,6 +39,7 @@ export default function UserProfileContainer({ userId }) {
   const handleRetry = () => {
     getUserData()
   }
+
   // It all starts from here --- the data fetching part
   useEffect(() => {
     getUserData()
