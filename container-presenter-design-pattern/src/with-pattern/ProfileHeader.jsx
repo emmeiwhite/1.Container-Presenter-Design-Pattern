@@ -13,7 +13,7 @@ export default function ProfileHeader({ user, onSave }) {
 
   // Form Fields handled --- Controlled Fields
   function handleChange(e) {
-    const [name, value] = e.target
+    const { name, value } = e.target
 
     setFormData(prev => {
       return { ...prev, [name]: value }
@@ -77,11 +77,18 @@ export default function ProfileHeader({ user, onSave }) {
             name="bio"
           />
 
-          <button
-            type="submit"
-            className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
-            Save Changes
-          </button>
+          <div className="flex gap-5 mt-5">
+            <button
+              type="submit"
+              className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
+              Save Changes
+            </button>
+            <button
+              className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
+              onClick={handleEditCancel}>
+              Cancel Edit
+            </button>
+          </div>
         </form>
       ) : (
         <div className="rounded-lg bg-white p-4 shadow-sm md:w-9/12">
@@ -96,12 +103,6 @@ export default function ProfileHeader({ user, onSave }) {
                 className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
                 onClick={handleEdit}>
                 Edit Profile
-              </button>
-
-              <button
-                className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
-                onClick={handleEditCancel}>
-                Cancel Edit
               </button>
             </div>
           </div>
