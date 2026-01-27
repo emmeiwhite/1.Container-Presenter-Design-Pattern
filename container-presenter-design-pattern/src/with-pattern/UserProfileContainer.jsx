@@ -36,6 +36,9 @@ export default function UserProfileContainer({ userId }) {
     }
   }
 
+  const handleRetry = () => {
+    getUserData()
+  }
   // It all starts from here --- the data fetching part
   useEffect(() => {
     getUserData()
@@ -50,6 +53,7 @@ export default function UserProfileContainer({ userId }) {
         loading={loading}
         error={error}
         postsLoading={postsLoading}
+        onRetry={handleRetry}
       />
     </div>
   )
