@@ -1,6 +1,7 @@
 // 1. The Container Component is responsible for all the data related stuff only
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import UserProfilePresenter from './UserProfilePresenter'
 export default function UserProfileContainer({ userId }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -41,5 +42,15 @@ export default function UserProfileContainer({ userId }) {
     getUserPosts()
   }, [userId])
 
-  return <div>UserProfileContainer</div>
+  return (
+    <div>
+      <UserProfilePresenter
+        user={user}
+        posts={posts}
+        loading={loading}
+        error={error}
+        postsLoading={postsLoading}
+      />
+    </div>
+  )
 }
