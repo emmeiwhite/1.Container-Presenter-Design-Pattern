@@ -42,8 +42,13 @@ export default function UserProfile({ userId }) {
   }
 
   // 2. Behaviours & Logic within the page coupled with the page
-  function onEditForm() {
+  function handleEdit() {
     setIsEditing(true)
+  }
+
+  // 2. Behaviours & Logic within the page coupled with the page
+  function handleEditCancel() {
+    setIsEditing(false)
   }
 
   function onEditFormSubmit() {
@@ -90,12 +95,19 @@ export default function UserProfile({ userId }) {
                 rows={4}
                 placeholder="Bio"
               />
+              <div className="flex gap-4">
+                <button
+                  type="submit"
+                  className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
+                  Save Changes
+                </button>
 
-              <button
-                type="submit"
-                className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
-                Save Changes
-              </button>
+                <button
+                  className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
+                  onClick={handleEditCancel}>
+                  Cancel Edit
+                </button>
+              </div>
             </form>
           ) : (
             <div className="rounded-lg bg-white p-4 shadow-sm md:w-9/12">
@@ -108,11 +120,8 @@ export default function UserProfile({ userId }) {
                 <div className="flex gap-4">
                   <button
                     className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
-                    onClick={onEditForm}>
-                    Edit
-                  </button>
-                  <button className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white">
-                    Save
+                    onClick={handleEdit}>
+                    Edit Profile
                   </button>
                 </div>
               </div>

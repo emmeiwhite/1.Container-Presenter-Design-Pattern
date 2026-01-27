@@ -93,3 +93,25 @@ This “smelly but working” version is exactly what we need before introducing
 - Identity states: user, loading, error
 - Data Fetching: let's go with useEffect
 - Render: Based on state values the correct JSX [UI=f(state)]
+
+### The Mindset (Bottom Line):
+
+- Server state goes up.
+- UI state stays as low as possible.
+- Forms own their drafts.
+- Containers never care about toggles.
+
+ProfileHeader
+│
+├─ receives: user (read-only)
+│
+├─ local state:
+│ ├─ isEditing
+│ └─ formData (initialized from user)
+│
+├─ modes:
+│ ├─ View Mode → render user info
+│ └─ Edit Mode → render form bound to formData
+│
+└─ emits events:
+└─ onSave(formData) → parent/container decides what to do
