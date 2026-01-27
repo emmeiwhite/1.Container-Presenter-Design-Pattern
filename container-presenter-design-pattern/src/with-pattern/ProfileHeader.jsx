@@ -20,18 +20,22 @@ export default function ProfileHeader({ user, onSave }) {
     })
   }
 
-  // onSave must come from the container as it has to do with the saving of data in the database with put request
-  function handleSave() {
+  // onSave must come from the container as it has to do with the saving of data in the database with put request | An API Call handling
+  function onEditFormSubmit() {
     if (!formData) return
     onSave(formData)
   }
 
-  // Simple UI toggle from edit mode to User Info
+  // 2. Behaviours & Logic within the page coupled with the page
   function handleEdit() {
-    if (!formData) return
-    setIsEditing(false)
-    setFormData(formData)
+    setIsEditing(true)
   }
+
+  // 3. Behaviours & Logic within the page coupled with the page
+  function handleEditCancel() {
+    setIsEditing(false)
+  }
+
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row">
@@ -49,7 +53,7 @@ export default function ProfileHeader({ user, onSave }) {
         {/* User Info  */}
 
         {isEditing ? (
-          <form onSubmit={handleSave}>
+          <form onSubmit={onEditFormSubmit}>
             {/* Edit Form (static for now) */}
             <input
               className="mb-2 w-full rounded border p-2"
@@ -93,6 +97,12 @@ export default function ProfileHeader({ user, onSave }) {
                   className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
                   onClick={handleEdit}>
                   Edit Profile
+                </button>
+
+                <button
+                  className="rounded-md bg-blue-600 px-5 cursor-pointer py-2 text-sm text-white"
+                  onClick={handleEditCancel}>
+                  Cancel Edit
                 </button>
               </div>
             </div>

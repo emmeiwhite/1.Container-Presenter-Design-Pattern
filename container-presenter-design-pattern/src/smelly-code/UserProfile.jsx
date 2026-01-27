@@ -46,7 +46,7 @@ export default function UserProfile({ userId }) {
     setIsEditing(true)
   }
 
-  // 2. Behaviours & Logic within the page coupled with the page
+  // 3. Behaviours & Logic within the page coupled with the page
   function handleEditCancel() {
     setIsEditing(false)
   }

@@ -36,8 +36,25 @@ export default function UserProfileContainer({ userId }) {
     }
   }
 
+  const updateUser = async updatedUserData => {
+    try {
+      const response = await axios.put(`/api/users/${userId}`, updatedUserData)
+      setUser(response.data)
+    } catch (error) {
+      setError('There was an error updating user', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // The inequalities
   const handleRetry = () => {
     getUserData()
+  }
+
+  // This has to make an API call to the backend, so that should happen in the container here
+  const handleSave = formData => {
+    updateUser(formData)
   }
 
   // It all starts from here --- the data fetching part
@@ -55,6 +72,7 @@ export default function UserProfileContainer({ userId }) {
         error={error}
         postsLoading={postsLoading}
         onRetry={handleRetry}
+        onSave={handleSave}
       />
     </div>
   )
