@@ -64,16 +64,18 @@ export default function UserProfileContainer({ userId }) {
   }, [userId])
 
   return (
-    <div>
-      <UserProfilePresenter
-        user={user}
-        posts={posts}
-        loading={loading}
-        error={error}
-        postsLoading={postsLoading}
-        onRetry={handleRetry}
-        onSave={handleSave}
-      />
+    <div className="min-h-screen bg-gray-50 p-4">
+      <div className="mx-auto md:max-w-6xl rounded-lg bg-white p-4 shadow-sm md:p-6">
+        <UserProfilePresenter
+          user={user}
+          posts={posts}
+          loading={loading}
+          error={error}
+          postsLoading={postsLoading}
+          onRetry={handleRetry}
+          onSave={handleSave}
+        />
+      </div>
     </div>
   )
 }

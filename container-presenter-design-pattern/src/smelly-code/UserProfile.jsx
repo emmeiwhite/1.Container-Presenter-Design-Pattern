@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import LoadingSpinner from '../with-pattern/common/LoadingSpinner'
+import Error from '../with-pattern/common/Error'
 export default function UserProfile({ userId }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -57,11 +59,28 @@ export default function UserProfile({ userId }) {
     setFormData(formData)
   }
 
+  function onRetry() {
+    getUserData()
+  }
+
   useEffect(() => {
     getUserData()
     getUserPosts()
   }, [userId])
 
+  if (loading) {
+    return <LoadingSpinner message={'loading user profile ...'} />
+  }
+
+  if (error) {
+    return (
+      <Error
+        error={error}
+        onRetry={onRetry}
+        title={'Oops! Something went wrong!'}
+      />
+    )
+  }
   return (
     <div className="min-h-screen bg-gray-50 p-4">
       <div className="mx-auto md:max-w-6xl rounded-lg bg-white p-4 shadow-sm md:p-6">
