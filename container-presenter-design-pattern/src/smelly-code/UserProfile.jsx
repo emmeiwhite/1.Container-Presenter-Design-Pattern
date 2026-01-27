@@ -31,8 +31,8 @@ export default function UserProfile({ userId }) {
     try {
       const response = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/users/${userId}/posts`)
       setPostsLoading(false)
-      // setPosts(response.data)
-      setPosts([])
+      setPosts(response.data)
+      // setPosts([]) Case Study: When no post is available
     } catch (error) {
       setError('There was error fetching posts', error)
       setLoading(false)
@@ -128,7 +128,7 @@ export default function UserProfile({ userId }) {
               </button>
             </form>
           ) : (
-            <div className="rounded-lg bg-white p-4 shadow-sm w-9/12">
+            <div className="rounded-lg bg-white p-4 shadow-sm md:w-9/12">
               <div className="flex flex-col  gap-3">
                 <div className="flex-1">
                   <div className="rounded-full text-2xl font-bold mb-5">{user?.name}</div>
