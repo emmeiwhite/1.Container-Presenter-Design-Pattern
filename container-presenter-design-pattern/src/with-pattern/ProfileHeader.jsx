@@ -54,28 +54,39 @@ export default function ProfileHeader({ user, onSave }) {
       {isEditing ? (
         <form onSubmit={onEditFormSubmit}>
           {/* Edit Form (static for now) */}
-          <input
-            className="mb-2 w-full rounded border p-2"
-            placeholder="Name"
-            onChange={handleChange}
-            value={formData.name}
-            name="name"
-          />
-          <input
-            className="mb-2 w-full rounded border p-2"
-            placeholder="Email"
-            onChange={handleChange}
-            value={formData.email}
-            name="email"
-          />
-          <textarea
-            className="w-full rounded border p-2"
-            rows={4}
-            placeholder="Bio"
-            onChange={handleChange}
-            value={formData.bio}
-            name="bio"
-          />
+          <label htmlFor="username">
+            <input
+              className="mb-2 w-full rounded border p-2"
+              placeholder="Name"
+              onChange={handleChange}
+              value={formData.name}
+              name="name"
+              id="username"
+            />
+          </label>
+
+          <label htmlFor="email">
+            <input
+              className="mb-2 w-full rounded border p-2"
+              placeholder="Email"
+              onChange={handleChange}
+              value={formData.email}
+              name="email"
+              id="email"
+            />
+          </label>
+
+          <label htmlFor="bio">
+            <textarea
+              className="w-full rounded border p-2"
+              rows={4}
+              placeholder="Bio"
+              onChange={handleChange}
+              value={formData.bio}
+              name="bio"
+              id="bio"
+            />
+          </label>
 
           <div className="flex gap-5 mt-5">
             <button
